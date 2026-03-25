@@ -1,0 +1,1 @@
+function showPopup(p){var p=document.querySelector(`.popup-overlay#${p}-popup`);p&&(p.classList.add("active"),p=p.querySelector(".popup-container"))&&p.classList.add("active")}function hidePopup(p){var p=document.querySelector(`.popup-overlay#${p}-popup`);p&&(p.classList.remove("active"),p=p.querySelector(".popup-container"))&&p.classList.remove("active")}

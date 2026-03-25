@@ -1,0 +1,18 @@
+var h4j6={m9x1:function(){var o=(e=m8n4.h6j9().shadowRoot).getElementById("supportingSources"),s=e.getElementById("screenshotIcon"),e=e.getElementById("leftArrow");o.classList.remove("active"),s.style.display="block",e.style.display="none"},k6v2:function(o){var s=m8n4.h6j9().shadowRoot,e=s.getElementById("supportingSources"),r=s.getElementById("leftArrow"),a=s.querySelector(".close-explenation");e.classList.toggle("active"),a.style.display="none",r.style.display="block",e.classList.contains("fetched")||((a=s.querySelector(".i3p9"))&&a.remove(),(async()=>{var o=m8n4.h6j9().shadowRoot,s=JSON.parse(o.querySelector(".sources-data").getAttribute("data-sources_data")),o=o.getElementById("supportingSources");let e=document.createElement("div");e.className="i3p9",o.appendChild(e),0<s.length?s.forEach(o=>{var s=document.createElement("a");s.href=o.link,s.target="_blank",s.rel="noopener noreferrer",s.classList.add("source-item"),s.innerHTML=`
+                <div class="sources-card">
+                    <div class="sources-title">${o.title}</div>
+                    <div class="sources-para">${o.description}</div>
+                    <div class="sources-footer">
+                        <div class="s-footer-brand">
+                            <img src="https://www.google.com/s2/favicons?domain=${o.domain}" alt="${o.domain} favicon">
+                            <p>${o.domain}</p>
+                        </div>
+                        <div class="s-similar">${o.similarity}% Similar</div>
+                    </div>
+                </div>
+            `,e.appendChild(s)}):((s=document.createElement("a")).href="",s.target="_blank",s.rel="noopener noreferrer",s.classList.add("source-item"),s.innerHTML=`
+            <div class="sources-card">
+                <div class="sources-title">${await e6q1.s4w9("no-sources-found")}</div>
+                <div class="sources-para">${await e6q1.s4w9("no-sources-found-description")}</div>
+            </div>
+        `,e.appendChild(s)),o.classList.add("fetched")})())},q5v1:async function(o){var s=m8n4.h6j9().shadowRoot,e=o,r=s.querySelector(".sources-icons"),a=s.querySelector(".sources-section span");if(s.querySelector(".sources-data").setAttribute("data-sources_data",JSON.stringify(o)),r.innerHTML="",0<e.length){if((await chrome.storage.local.get("camouflage")).camouflage){s=document.createElement("img");s.src=chrome.runtime.getURL("/i8m7/globe-no-sources-camo.svg"),r.appendChild(s)}else{var c=Math.min(e.length,3);for(let o=0;o<c;o++){var n=e[o],i=document.createElement("img");i.src="https://www.google.com/s2/favicons?domain="+n.domain,i.alt=n.domain+" favicon",r.appendChild(i)}}a.textContent=e.length+" "+await e6q1.s4w9("sources")}else{o=document.createElement("img");o.src=chrome.runtime.getURL("/i8m7/globe-no-sources.svg"),o.alt="No sources",r.appendChild(o),a.textContent=await e6q1.s4w9("no-sources")}},n2f8:async function(o){var s=m8n4.h6j9().shadowRoot,e=o,r=s.querySelector(".supporting-sources-preview-large"),a=s.querySelector(".supporting-sources-none-large"),c=r.querySelector(".source-content"),n=r.querySelector(".source-favicon"),i=r.querySelector(".source-title"),t=r.querySelector(".source-similarity");s.querySelector(".sources-data").setAttribute("data-sources_data",JSON.stringify(o)),0<e.length?(s=e[0],c.textContent=s.title||s.description,n.src="https://www.google.com/s2/favicons?domain="+s.domain,n.alt=s.domain+" favicon",i.textContent=s.domain,t.textContent=s.similarity+"% Similar",r.classList.add("active"),a.classList.remove("active")):(r.classList.remove("active"),a.classList.add("active"))}};

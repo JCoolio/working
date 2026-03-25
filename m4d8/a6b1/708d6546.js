@@ -1,0 +1,37 @@
+var g3w8={c8u4:function(){var e=(n=m8n4.h6j9().shadowRoot).getElementById("solveSteps"),t=n.getElementById("leftArrow"),n=n.querySelector(".close-explenation");e.classList.remove("active"),n.style.display="block",t.style.display="none"},a1s7:function(e,t,n){var a=(s=m8n4.h6j9().shadowRoot).getElementById("solveSteps"),i=s.getElementById("leftArrow"),s=s.querySelector(".close-explenation");a.classList.toggle("active"),s.style.display="none",i.style.display="block",(async(e,t,n)=>{let i=m8n4.h6j9().shadowRoot;var a=i.getElementById("solveSteps");a.innerHTML="";let s=document.createElement("div"),o=(s.classList.add("solveStepsInner"),t=>{if(!t)return"";t=t.replace(/\\n/g,"\n");let n=[],a="",i=!1;var s=()=>{a.trim()&&n.push({type:"text",content:a}),a=""};for(let e=0;e<t.length;e++)"\\"===t[e]&&"["===t[e+1]?(s(),i=!0,e++,a="\\["):i&&"\\"===t[e]&&"]"===t[e+1]?(a+="\\]",n.push({type:"math",content:a}),a="",i=!1,e++):a+=t[e];return s(),n.map(t=>{if("text"===t.type){if(t.content.includes("\\")||t.content.includes("$"))try{return katex.renderToString(t.content,{displayMode:!1,throwOnError:!1,strict:!1,trust:!0,macros:{"\\quad":"\\space\\space\\space\\space"}})}catch(e){}return t.content}try{return katex.renderToString(t.content,{displayMode:!0,throwOnError:!1,strict:!1,trust:!0,macros:{"\\quad":"\\space\\space\\space\\space"}})}catch(e){return t.content}}).join("")});if(0<e.length&&(e.forEach((e,t)=>{var n=document.createElement("div");n.classList.add("solve-step-card"),n.innerHTML=`
+                 <div class="solve-step-header">
+                     <div class="step-number-container">
+                         <div class="step-number">${t+1}</div>
+                     </div>
+                     <div class="step-content-container">
+                         <div class="step-title">
+                             <span>${o(e.step_title)}</span>
+                             <div class="help-icon-container">
+                                 <img class="help-icon" src="${chrome.runtime.getURL("i8m7/solve-steps-help.svg")}" alt="Help">
+                                 <img class="help-icon-camo-mode" src="${chrome.runtime.getURL("i8m7/help-icon-camo-mode.svg")}" alt="Help">
+                             </div>
+                         </div>
+                         <div class="step-subtitle-full">${o(e.explanation)}</div>
+                         <div class="step-output">${o(e.output)}</div>
+                     </div>
+                 </div>
+             `,s.appendChild(n),n.querySelector(".help-icon-container").addEventListener("click",function(){var e=i.querySelector(".api_data");if(e){e=JSON.parse(e.getAttribute("data-api_data"));if(e)try{chrome.storage.local.set({sidePanelData:{state:"missing-data"!=e.question_type?"follow-up":"empty",followUps:e.follow_up_questions||followUps,questionType:e.question_type,context:e.question?(e.question||e.textRecognised||null)+(e.options?" \n\n  "+e.options.map((e,t)=>String.fromCharCode(65+t)+". "+e).join("\n  "):""):e.image,contextType:e.question?"text":"image",subject:e.subject||null,question:(e.question||e.textRecognised||null)+(e.options?" Options: "+e.options.map((e,t)=>String.fromCharCode(65+t)+". "+e).join(", "):""),answer:e.final_answer.final_answer||null}}),chrome.runtime.sendMessage({action:"openSidePanel"},e=>{"Extension context invalidated."===chrome.runtime.lastError?.message&&window.q9h4?.show()})}catch(e){"Extension context invalidated."===e.message&&window.q9h4?.show()}}})}),(e=document.createElement("div")).classList.add("solve-step-card","solution-card"),e.innerHTML=`
+             <div class="solve-step-header">
+                 <div class="step-number-container">
+                     <div class="step-number">
+                         <img class="check-mark" src="${chrome.runtime.getURL("i8m7/check-mark.svg")}" alt="Check Mark">
+                         <img class="check-mark-camo-mode" src="${chrome.runtime.getURL("i8m7/check-mark-camo-mode.svg")}" alt="Check Mark">
+                     </div>
+                 </div>
+                 <div class="step-content-container">
+                     <div class="step-title">
+                         <span>${await e6q1.s4w9("the-solution-is")}</span>
+                         <div class="help-icon-container">
+                             <img class="help-icon" src="${chrome.runtime.getURL("i8m7/solve-steps-help.svg")}" alt="Help">
+                             <img class="help-icon-camo-mode" src="${chrome.runtime.getURL("i8m7/help-icon-camo-mode.svg")}" alt="Help">
+                         </div>
+                     </div>
+                     <div class="step-output">${o(t)}</div>
+                 </div>
+             </div>
+         `,s.appendChild(e),e.querySelector(".help-icon-container").addEventListener("click",function(){var e=i.querySelector(".api_data");if(e){e=JSON.parse(e.getAttribute("data-api_data"));if(e)try{chrome.storage.local.set({sidePanelData:{state:"missing-data"!=e.question_type?"follow-up":"empty",followUps:e.follow_up_questions||followUps,questionType:e.question_type,context:e.question?(e.question||e.textRecognised||null)+(e.options?" \n\n  "+e.options.map((e,t)=>String.fromCharCode(65+t)+". "+e).join("\n  "):""):e.image,contextType:e.question?"text":"image",subject:e.subject||null,question:(e.question||e.textRecognised||null)+(e.options?" Options: "+e.options.map((e,t)=>String.fromCharCode(65+t)+". "+e).join(", "):""),answer:e.final_answer.final_answer||null}}),chrome.runtime.sendMessage({action:"openSidePanel"},e=>{"Extension context invalidated."===chrome.runtime.lastError?.message&&window.q9h4?.show()})}catch(e){"Extension context invalidated."===e.message&&window.q9h4?.show()}}})),0<n.length){let a=document.createElement("div");a.classList.add("follow-up-bubbles-container"),n.forEach((t,e)=>{var n=document.createElement("div");n.classList.add("follow-up-bubble"),n.textContent=t,a.appendChild(n),n.addEventListener("click",function(){var e=i.querySelector(".api_data");if(e){e=JSON.parse(e.getAttribute("data-api_data"));if(e)try{chrome.storage.local.set({sidePanelData:{state:"missing-data"!=e.question_type?"follow-up":"empty",followUps:e.follow_up_questions||followUps,questionType:e.question_type,context:e.question?(e.question||e.textRecognised||null)+(e.options?" \n\n  "+e.options.map((e,t)=>String.fromCharCode(65+t)+". "+e).join("\n  "):""):e.image,contextType:e.question?"text":"image",subject:e.subject||null,question:(e.question||e.textRecognised||null)+(e.options?" Options: "+e.options.map((e,t)=>String.fromCharCode(65+t)+". "+e).join(", "):""),answer:e.final_answer.final_answer||null,continueAction:t}}),chrome.runtime.sendMessage({action:"openSidePanel"},e=>{"Extension context invalidated."===chrome.runtime.lastError?.message&&window.q9h4?.show()})}catch(e){"Extension context invalidated."===e.message&&window.q9h4?.show()}}})}),s.appendChild(a)}a.appendChild(s)})(e,t,n)},x9r2:async function(e){var t=m8n4.h6j9().shadowRoot,n=(t=t.querySelector(".solve-steps-preview-large")).querySelector(".step-number"),a=t.querySelector(".step-title"),i=t.querySelector(".step-subtitle");0<e.length?(e=e[0],n.textContent="1",a.textContent=e.step_title,i.textContent=e.explanation):(n.textContent="",a.textContent="No steps available",i.textContent=""),t.classList.add("active")}};
